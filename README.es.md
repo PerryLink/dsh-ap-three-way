@@ -1,13 +1,13 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ap-three-way-hero-en-light.png">
-  <img src="docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way: salida real de terminal de la ejecución local de pruebas — cuatro pruebas pasadas, cero fallidas; una sola captura real compartida por ambos esquemas de color">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way: salida real de terminal de la ejecución local de pruebas — cuatro pruebas pasadas, cero fallidas; una sola captura real compartida por ambos esquemas de color">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ap-three-way-flow-dark.svg">
-  <img src="docs/assets/dsh-ap-three-way-flow-light.svg" width="100%" alt="Flujo de datos de dsh-ap-three-way: CSV de factura/OC/recepción y XML de factura → ap_import al dominio de almacenamiento local → ap_match conciliación triple (tolerancia de precio del 1%) → ap_export hoja Matches/Exceptions; ap_tolerance_match y ap_duplicate_check son de solo lectura">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-light.svg" width="100%" alt="Flujo de datos de dsh-ap-three-way: CSV de factura/OC/recepción y XML de factura → ap_import al dominio de almacenamiento local → ap_match conciliación triple (tolerancia de precio del 1%) → ap_export hoja Matches/Exceptions; ap_tolerance_match y ap_duplicate_check son de solo lectura">
 </picture>
 
 # dsh-ap-three-way
@@ -145,11 +145,11 @@ node samples/quickstart/run.mjs        # transcripción legible, debe terminar c
 node samples/quickstart/run.mjs --json # resultado canónico — origen del oro expected/result.json
 ```
 
-![Salida real de la ejecución del quickstart de dsh-ap-three-way](docs/assets/quickstart.png)
+![Salida real de la ejecución del quickstart de dsh-ap-three-way](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/quickstart.png)
 
 *Muestra sintética → archivo de oro `samples/quickstart/expected/result.json`; el comando y los hashes de salida están en `screenshots.json` (ejecución real del 2026-11-02).*
 
-![Salida real de la ejecución del quickstart de dsh-ap-three-way](docs/assets/dsh-ap-three-way-demo.gif)
+![Salida real de la ejecución del quickstart de dsh-ap-three-way](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

@@ -1,13 +1,13 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ap-three-way-hero-en-light.png">
-  <img src="docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way: real local test-run terminal output — four tests passed, zero failed; one real capture shared by both colour schemes">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way: real local test-run terminal output — four tests passed, zero failed; one real capture shared by both colour schemes">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ap-three-way-flow-dark.svg">
-  <img src="docs/assets/dsh-ap-three-way-flow-light.svg" width="100%" alt="dsh-ap-three-way data flow: invoice/PO/GRN CSV and invoice XML → ap_import into the local storage domain → ap_match three-way match (1% price tolerance) → ap_export Matches/Exceptions workpaper; ap_tolerance_match and ap_duplicate_check are read-only">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-light.svg" width="100%" alt="dsh-ap-three-way data flow: invoice/PO/GRN CSV and invoice XML → ap_import into the local storage domain → ap_match three-way match (1% price tolerance) → ap_export Matches/Exceptions workpaper; ap_tolerance_match and ap_duplicate_check are read-only">
 </picture>
 
 # dsh-ap-three-way
@@ -145,11 +145,11 @@ node samples/quickstart/run.mjs        # human-readable transcript, should end w
 node samples/quickstart/run.mjs --json # canonical result — the source of the expected/result.json gold file
 ```
 
-![Real dsh-ap-three-way quickstart run output](docs/assets/quickstart.png)
+![Real dsh-ap-three-way quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/quickstart.png)
 
 *Synthetic sample → gold file `samples/quickstart/expected/result.json`; the command and output hashes are recorded in `screenshots.json` (real run on 2026-11-02).*
 
-![Real dsh-ap-three-way quickstart run output](docs/assets/dsh-ap-three-way-demo.gif)
+![Real dsh-ap-three-way quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

@@ -1,13 +1,13 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ap-three-way-hero-en-light.png">
-  <img src="docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way：本机真实测试运行的终端输出——4 项测试全部通过（0 失败）；单张真实截图，深浅两种主题共用">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way：本机真实测试运行的终端输出——4 项测试全部通过（0 失败）；单张真实截图，深浅两种主题共用">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ap-three-way-flow-dark.svg">
-  <img src="docs/assets/dsh-ap-three-way-flow-light.svg" width="100%" alt="dsh-ap-three-way 数据流：发票/PO/GRN 的 CSV 与发票 XML → ap_import 导入本地存储域 → ap_match 三单匹配（1% 价格容差）→ ap_export 导出 Matches/Exceptions 底稿；ap_tolerance_match 与 ap_duplicate_check 只读">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-light.svg" width="100%" alt="dsh-ap-three-way 数据流：发票/PO/GRN 的 CSV 与发票 XML → ap_import 导入本地存储域 → ap_match 三单匹配（1% 价格容差）→ ap_export 导出 Matches/Exceptions 底稿；ap_tolerance_match 与 ap_duplicate_check 只读">
 </picture>
 
 # dsh-ap-three-way
@@ -143,11 +143,11 @@ node samples/quickstart/run.mjs        # 人类可读输出，结尾应为 quick
 node samples/quickstart/run.mjs --json # 规范化结果，即金标 expected/result.json 的来源
 ```
 
-![dsh-ap-three-way quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-ap-three-way quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/quickstart.png)
 
 *合成样例 → 金标 `samples/quickstart/expected/result.json`；命令与输出哈希见 `screenshots.json`（2026-11-02 真实运行）。*
 
-![dsh-ap-three-way quickstart 真实运行输出](docs/assets/dsh-ap-three-way-demo.gif)
+![dsh-ap-three-way quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 

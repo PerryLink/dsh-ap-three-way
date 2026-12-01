@@ -1,13 +1,13 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ap-three-way-hero-en-light.png">
-  <img src="docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way: स्थानीय परीक्षण रन का वास्तविक टर्मिनल आउटपुट — चार परीक्षण पास, शून्य विफल; एक ही वास्तविक कैप्चर दोनों रंग-योजनाओं के लिए साझा">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way: स्थानीय परीक्षण रन का वास्तविक टर्मिनल आउटपुट — चार परीक्षण पास, शून्य विफल; एक ही वास्तविक कैप्चर दोनों रंग-योजनाओं के लिए साझा">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ap-three-way-flow-dark.svg">
-  <img src="docs/assets/dsh-ap-three-way-flow-light.svg" width="100%" alt="dsh-ap-three-way डेटा प्रवाह: इनवॉइस/PO/GRN CSV और इनवॉइस XML → ap_import स्थानीय स्टोरेज डोमेन में → ap_match तीन-तरफ़ा मिलान (1% मूल्य टॉलरेंस) → ap_export Matches/Exceptions वर्कपेपर; ap_tolerance_match और ap_duplicate_check रीड-ओनली हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-light.svg" width="100%" alt="dsh-ap-three-way डेटा प्रवाह: इनवॉइस/PO/GRN CSV और इनवॉइस XML → ap_import स्थानीय स्टोरेज डोमेन में → ap_match तीन-तरफ़ा मिलान (1% मूल्य टॉलरेंस) → ap_export Matches/Exceptions वर्कपेपर; ap_tolerance_match और ap_duplicate_check रीड-ओनली हैं">
 </picture>
 
 # dsh-ap-three-way
@@ -145,11 +145,11 @@ node samples/quickstart/run.mjs        # मानव-पठनीय ट्र�
 node samples/quickstart/run.mjs --json # कैनोनिकल परिणाम — expected/result.json गोल्ड फ़ाइल का स्रोत
 ```
 
-![dsh-ap-three-way quickstart रन का वास्तविक आउटपुट](docs/assets/quickstart.png)
+![dsh-ap-three-way quickstart रन का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/quickstart.png)
 
 *सिंथेटिक सैंपल → गोल्ड फ़ाइल `samples/quickstart/expected/result.json`; कमांड और आउटपुट हैश `screenshots.json` में दर्ज हैं (2026-11-02 का वास्तविक रन)।*
 
-![dsh-ap-three-way quickstart रन का वास्तविक आउटपुट](docs/assets/dsh-ap-three-way-demo.gif)
+![dsh-ap-three-way quickstart रन का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
