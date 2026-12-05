@@ -16,7 +16,11 @@
 
 DeepSeek Harness के लिए पूरी तरह स्थानीय AP तीन-तरफ़ा मिलान प्लगइन: CSV/XML इम्पोर्ट, 1% डिफ़ॉल्ट मूल्य टॉलरेंस, bps में समायोज्य टॉलरेंस नीति और डुप्लिकेट पंक्ति पहचान — बिना नेटवर्क, बिना मॉडल कॉल।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+अंतिम सत्यापन: DeepSeek Harness.
+
+अंतिम सत्यापन: DeepSeek Harness.
+
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
