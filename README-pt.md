@@ -13,13 +13,11 @@
 
 # dsh-ap-three-way
 
+Versão atual `0.2.10`.
+
 **Concilie faturas, pedidos de compra e recebimentos linha a linha — as linhas lançáveis passam e as exceções caem numa planilha de trabalho com seus motivos.**
 
 Um plugin de conciliação tripla de AP puramente local para o DeepSeek Harness: importação CSV/XML, tolerância de preço padrão de 1%, política de tolerância ajustável em bps e detecção de linhas duplicadas — sem rede e sem chamada a modelo.
-
-Última verificação: DeepSeek Harness.
-
-Última verificação: DeepSeek Harness.
 
 Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 

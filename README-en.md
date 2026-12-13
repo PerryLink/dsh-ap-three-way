@@ -13,6 +13,8 @@
 
 # dsh-ap-three-way
 
+Current version `0.2.10`.
+
 **Match invoices, purchase orders, and goods receipts line by line — postable rows pass, exceptions land in a workpaper with their reasons.**
 
 A purely local AP three-way-match plugin for DeepSeek Harness: CSV/XML import, a 1% default price tolerance, a bps-tunable tolerance policy, and duplicate-line detection — no network, no model call.
