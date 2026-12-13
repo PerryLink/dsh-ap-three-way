@@ -151,11 +151,11 @@ node samples/quickstart/run.mjs --json # resultado canónico — origen del oro 
 
 ![Salida real de la ejecución del quickstart de dsh-ap-three-way](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/quickstart.png)
 
-*Muestra sintética → archivo de oro `samples/quickstart/expected/result.json`; el comando y los hashes de salida están en `screenshots.json` (ejecución real del 2026-11-02).*
+*Muestra sintética → archivo de oro `samples/quickstart/expected/result.json`; el comando y los hashes de salida están en `screenshots.json` (mockup ilustrativo (salida real renderizada) del 2026-11-02).*
 
 ![Salida real de la ejecución del quickstart de dsh-ap-three-way](https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 Aceptación con fixture pública: entrada [`fixtures/public/mit/invoice-github-sample.xml`](https://github.com/PerryLink/dsh-ap-three-way/blob/main/fixtures/public/mit/invoice-github-sample.xml) (muestra MIT pública); se repite con `node scripts/acceptance.mjs`. Detalle en `ACCEPTANCE.csv`, citado literalmente:
 
