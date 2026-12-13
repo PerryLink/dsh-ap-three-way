@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way: salida real de terminal de la ejecución local de pruebas — cuatro pruebas pasadas, cero fallidas; una sola captura real compartida por ambos esquemas de color">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png" width="100%" alt="dsh-ap-three-way, tarjeta real de resultado de herramienta: las llamadas ap_import / ap_match / ap_export expandidas en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): la interfaz web de DeepSeek Harness renderizando el resultado de <code>ap_import / ap_match / ap_export</code> — la sesión es un fixture construido con la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-dark.svg">
@@ -284,7 +285,7 @@ node scripts/acceptance.mjs                               # repetir la aceptaci�
 node samples/quickstart/run.mjs                           # muestra sintética, debe imprimir quickstart ok
 ```
 
-Versión actual `0.2.1` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` todo en verde (11 archivos de prueba, 27 casos; `pnpm test` compila primero). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python; par SVG de flujo claro/oscuro compartido por los cinco idiomas) y se pueden repetir: `python scripts/gen-readme-assets.py`.
+Versión actual `0.2.10` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` todo en verde (11 archivos de prueba, 27 casos; `pnpm test` compila primero). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python; par SVG de flujo claro/oscuro compartido por los cinco idiomas) y se pueden repetir: `python scripts/gen-readme-assets.py`. El hero es ahora una captura real de la tarjeta de resultado, `docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png`, tomada de la interfaz web de DSH dsh-v0.3.0-rc.1 al renderizar la salida real de la herramienta; el banner antiguo, el diagrama de flujo y las imágenes de demostración generados siguen en `docs/assets/` para enlaces externos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `ap`, `three-way-match`, `finance`, `perrylink`, `invoice`
 

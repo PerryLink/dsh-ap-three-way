@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-hero-en-light.png" width="100%" alt="dsh-ap-three-way: स्थानीय परीक्षण रन का वास्तविक टर्मिनल आउटपुट — चार परीक्षण पास, शून्य विफल; एक ही वास्तविक कैप्चर दोनों रंग-योजनाओं के लिए साझा">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png" width="100%" alt="dsh-ap-three-way वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में ap_import / ap_match / ap_export कॉल विस्तृत रूप में, इनपुट आर्गुमेंट और असली आउटपुट के साथ">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): DeepSeek Harness Web UI द्वारा <code>ap_import / ap_match / ap_export</code> टूल परिणाम का वास्तविक रेंडरिंग — सत्र इस प्लगइन के असली टूल आउटपुट से बने fixture से बनाया गया है और होस्ट द्वारा लोड किया गया, कोई mockup नहीं।</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ap-three-way/main/docs/assets/dsh-ap-three-way-flow-dark.svg">
@@ -284,7 +285,7 @@ node scripts/acceptance.mjs                               # सार्वज�
 node samples/quickstart/run.mjs                           # सिंथेटिक सैंपल, quickstart ok प्रिंट करना चाहिए
 ```
 
-वर्तमान वर्ज़न `0.2.1` (`package.json` से मेल खाता है)। टेस्ट: `node --test test/*.test.mjs` सब हरे (11 टेस्ट फ़ाइलें, 27 केस; `pnpm test` पहले बिल्ड करता है)। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं (Python; सभी पाँच भाषाओं में साझा light/dark SVG फ़्लो जोड़ी) और दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`।
+वर्तमान वर्ज़न `0.2.10` (`package.json` से मेल खाता है)। टेस्ट: `node --test test/*.test.mjs` सब हरे (11 टेस्ट फ़ाइलें, 27 केस; `pnpm test` पहले बिल्ड करता है)। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं (Python; सभी पाँच भाषाओं में साझा light/dark SVG फ़्लो जोड़ी) और दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`। hero अब `docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png` की वास्तविक टूल-परिणाम कार्ड तस्वीर है, जो DSH dsh-v0.3.0-rc.1 Web UI द्वारा इस प्लगइन के असली आउटपुट के रेंडर के बाद ली गई; प्रोग्रामेटिक रूप से बने पुराने hero बैनर, फ़्लो डायग्राम व डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में रहते हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `ap`, `three-way-match`, `finance`, `perrylink`, `invoice`
 

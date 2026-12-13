@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.10] — 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine output of `ap_import` / `ap_match` / `ap_export` (`import inv=4 po=4 grn=4 skipped=0`, `matched=2 exceptions=2`, `export 2 sheets`). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors and assertions. The generated old hero banner, flow diagram and demo images stay in `docs/assets/` for external deep links. No code/API change.
+
 ## [0.2.0] — 2026-11-13
 
 ### Breaking

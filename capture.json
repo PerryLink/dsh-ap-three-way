@@ -1,0 +1,52 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-ap-three-way",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs --check"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs --check"
+  ],
+  "heroRealCapture": "docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T11:39:28Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-ap-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures/toolview-ap-20261213/session.v4.jsonl",
+      "tool": "ap_match",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures/spec-ap.json",
+      "session_builder": "00-live/fleet-2026-12-13/assets/toolview-capture/make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-ap-20261213 ap_match docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"ap_match\"]",
+        "card_state_ok": "[data-tool=\"ap_match\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"ap_match\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "locator([data-tool=\"ap_match\"]) count == 1",
+        "card data-state == \"ok\"",
+        "card innerText contains \"ap_match\"",
+        "three tool cards present: ap_import, ap_match, ap_export",
+        "ap_import output contains \"import inv=4 po=4 grn=4 skipped=0\"",
+        "ap_match output contains \"matched=2 exceptions=2\"",
+        "ap_export output contains \"export 2 sheets\"",
+        "final assistant reply rendered below the cards"
+      ],
+      "image_sha256": "7bf3ef4c28206f643938dfa130610421daaa8c5f4455469f2511765939aeac85",
+      "image_bytes": 97896,
+      "alt": "dsh-ap-three-way real tool-result cards: ap_import, ap_match and ap_export rendered by the DeepSeek Harness Web UI; the expanded card is the three-way match result (matched=2 exceptions=2)",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the ap_import / ap_match / ap_export tool results from a fixture session built with the tools' real output (import inv=4 po=4 grn=4 skipped=0; matched=2 exceptions=2; export 2 sheets); the final assistant reply summarises the run and the exported Matches/Exceptions workpaper. Not a mockup."
+    }
+  ],
+  "illustrativeNote": "Illustrative mockups labelled as such are rendered from real command output, not screenshots. The hero is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from this plugin's genuine ap_import / ap_match / ap_export output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright."
+}
