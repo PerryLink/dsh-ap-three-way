@@ -24,10 +24,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-ap-three-way?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ap-three-way)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-ap-three-way/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ap-three-way/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-ap-three-way?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ap-three-way/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ap-three-way?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ap-three-way)
@@ -117,7 +117,7 @@ Since 0.2.1 tool names use underscores (e.g. `ap_import`): the provider validate
 
 | Tool | Purpose | Risk |
 |---|---|---|
-| `ap_import` | Import invoice, PO, and GRN rows (CSV text passed as arguments); re-importing the same invoice is skipped via `skipped` | R1 local write |
+| `ap_import` | Import invoice, PO, and GRN rows (CSV text passed as arguments); existing invoice/PO/GRN rows are skipped via `skipped` by default; pass `on_conflict: "replace"` to overwrite | R1 local write |
 | `ap_import_invoice_xml` | Import invoice lines from a local generic invoice XML, optional PO reference | R1 local write |
 | `ap_match` | Three-way match: 1% default unit-price tolerance, quantity over receipt is an exception; stores matches and exceptions | R1 local write |
 | `ap_export` | Export the two-sheet Matches / Exceptions xlsx workpaper | R1 local write |
@@ -197,7 +197,7 @@ Match state (invoices, PO, GRN, match results) is written only to the local stor
 <details>
 <summary>Install fails — what now?</summary>
 
-Confirm DSH `>=0.2.1-rc.3 <0.4.0` and Node `>=24.9 <25`, then retry with a fresh `DSH_HOME`; the full steps are in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+Confirm DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` and Node `>=24.9.0 <25`, then retry with a fresh `DSH_HOME`; the full steps are in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 </details>
 
@@ -226,7 +226,7 @@ No. The tools, the sample, and the export all run on your machine; the source co
 
 - **No network, no model call.** Unless a tool explicitly says so, there is no model or network call; input and output stay local.
 - **Original files are never modified.** Writes land only in `$DSH_HOME/storages/dsh-ap-three-way` (match state and `exports/*.xlsx`).
-- **Path-traversal guard on export.** Export file names pass a safe-path guard; invoice ids are content hashes; PO/GRN headers are validated; re-importing the same invoice is idempotently skipped.
+- **Path-traversal guard on export.** Export file names pass a safe-path guard; invoice ids are content hashes; PO/GRN headers are validated; existing invoice/PO/GRN rows are skipped by default; pass `on_conflict: "replace"` only when an explicit overwrite is intended.
 - **Uniform errors, loud failures.** Errors follow one format — a plain one-line message, an `E_XXX` code, and the next step; full errors and stack traces go to the log only and never print internal paths. The three most common cases — unreadable amount (`E_AP_CSV_INVALID`), missing CSV column (`E_AP_CSV_INVALID`), out-of-range tolerance (`E_AP_POLICY`) — are listed with symptom/cause/action in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## Permissions & data
@@ -249,7 +249,7 @@ No. The tools, the sample, and the export all run on your machine; the source co
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` in `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` in `package.json`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Platforms | Anywhere DSH runs; local files only |
 | Data | No network, no model call, no upload |
@@ -276,7 +276,7 @@ Each checker is a separate package with its own rule pack and version; install o
 ## Development
 
 ```sh
-pnpm install --frozen-lockfile                            # node >=24.9 <25
+pnpm install --frozen-lockfile                            # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test    # tsc build + lint + 27 node --test cases
 pnpm gate:sku05                                           # acceptance gate (ACCEPTANCE.csv)
 node scripts/acceptance.mjs                               # re-run the public/synthetic acceptance

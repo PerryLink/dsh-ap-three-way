@@ -4,6 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { parseInvoices } from '../lib/core/ap.js'
 import { createTools } from '../lib/plugin/tools.js'
 
@@ -35,8 +36,10 @@ test('re-importing the same invoice CSV is idempotent and reports skipped lines'
     assert.equal(first.skipped, 0)
     assert.equal(tables.invoices.size, 2)
     const second = await by['ap_import'].execute({ invoices_csv: invoices, po_csv: po, grn_csv: grn }, exec)
-    assert.equal(second.skipped, 2)
+    assert.equal(second.skipped, 6)
     assert.equal(tables.invoices.size, 2)
+    assert.equal(tables.po.size, 2)
+    assert.equal(tables.grn.size, 2)
   } finally { await rm(dir, { recursive: true, force: true }) }
 })
 
@@ -63,5 +66,20 @@ test('XML invoice re-import is idempotent', async () => {
     assert.equal(second.rows, 1)
     assert.equal(second.skipped, 1)
     assert.equal(tables.invoices.size, 1)
+    assert.equal([...tables.invoices.entries()][0][1].evidence_sha256, createHash('sha256').update(xml).digest('hex'))
+  } finally { await rm(dir, { recursive: true, force: true }) }
+})
+
+test('PO and GRN rows are replaced only when on_conflict=replace is explicit', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-ap-conflict-'))
+  try {
+    const { tables, by, exec } = await setup(dir)
+    await by['ap_import'].execute({ invoices_csv: invoices, po_csv: po, grn_csv: grn }, exec)
+    const changedPo = 'po_no,line_no,qty,unit_price,amount\nPO1,1,10,111.00,1110.00\nPO2,2,5,50.00,250.00'
+    const skipped = await by['ap_import'].execute({ invoices_csv: invoices, po_csv: changedPo, grn_csv: grn }, exec)
+    assert.equal(tables.po.get('PO1|1').unit_price_cents, 10000)
+    assert.equal(skipped.skipped > 0, true)
+    await by['ap_import'].execute({ invoices_csv: invoices, po_csv: changedPo, grn_csv: grn, on_conflict: 'replace' }, exec)
+    assert.equal(tables.po.get('PO1|1').unit_price_cents, 11100)
   } finally { await rm(dir, { recursive: true, force: true }) }
 })

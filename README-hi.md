@@ -24,10 +24,10 @@ DeepSeek Harness के लिए पूरी तरह स्थानीय A
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-ap-three-way?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ap-three-way)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-ap-three-way/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ap-three-way/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-ap-three-way?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ap-three-way/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ap-three-way?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ap-three-way)
@@ -117,7 +117,7 @@ dsh plugin --profile <profile> add dsh-ap-three-way
 
 | टूल | उद्देश्य | जोखिम |
 |---|---|---|
-| `ap_import` | इनवॉइस, PO और GRN पंक्तियाँ आयात करें (CSV टेक्स्ट तर्क के रूप में); वही इनवॉइस दोबारा आयात करने पर `skipped` से छोड़ दिया जाता है | R1 स्थानीय लेखन |
+| `ap_import` | इनवॉइस, PO और GRN पंक्तियाँ आयात करें (CSV टेक्स्ट तर्क के रूप में); मौजूदा पंक्तियाँ डिफ़ॉल्ट रूप से `skipped` में छूटती हैं; ओवरराइट के लिए `on_conflict: "replace"` दें | R1 स्थानीय लेखन |
 | `ap_import_invoice_xml` | स्थानीय सामान्य इनवॉइस XML से इनवॉइस पंक्तियाँ आयात करें, वैकल्पिक PO संदर्भ | R1 स्थानीय लेखन |
 | `ap_match` | तीन-तरफ़ा मिलान: 1% डिफ़ॉल्ट यूनिट-मूल्य टॉलरेंस, रसीद से अधिक मात्रा अपवाद; मिलान और अपवाद सहेजता है | R1 स्थानीय लेखन |
 | `ap_export` | दो-शीट Matches / Exceptions xlsx वर्कपेपर निर्यात करें | R1 स्थानीय लेखन |
@@ -197,7 +197,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 <details>
 <summary>इंस्टॉल न हो तो क्या करें?</summary>
 
-DSH `>=0.2.1-rc.3 <0.4.0` और Node `>=24.9 <25` की पुष्टि करें, फिर नए `DSH_HOME` से पुनः प्रयास करें; पूरे चरण [TROUBLESHOOTING.md](TROUBLESHOOTING.md) में हैं।
+DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` और Node `>=24.9.0 <25` की पुष्टि करें, फिर नए `DSH_HOME` से पुनः प्रयास करें; पूरे चरण [TROUBLESHOOTING.md](TROUBLESHOOTING.md) में हैं।
 
 </details>
 
@@ -249,7 +249,7 @@ DSH `>=0.2.1-rc.3 <0.4.0` और Node `>=24.9 <25` की पुष्टि क
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`package.json` में `engines.dsh`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`package.json` में `engines.dsh`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | प्लेटफ़ॉर्म | जहाँ भी DSH चले; केवल स्थानीय फ़ाइलें |
 | डेटा | न नेटवर्क, न मॉडल कॉल, न अपलोड |
@@ -276,7 +276,7 @@ DSH `>=0.2.1-rc.3 <0.4.0` और Node `>=24.9 <25` की पुष्टि क
 ## डेवलपमेंट
 
 ```sh
-pnpm install --frozen-lockfile                            # node >=24.9 <25
+pnpm install --frozen-lockfile                            # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test    # tsc बिल्ड + lint + 27 node --test केस
 pnpm gate:sku05                                           # स्वीकृति गेट (ACCEPTANCE.csv)
 node scripts/acceptance.mjs                               # सार्वजनिक/सिंथेटिक स्वीकृति दोबारा चलाएँ

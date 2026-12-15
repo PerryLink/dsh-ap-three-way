@@ -24,10 +24,10 @@ Un plugin de conciliación triple de AP puramente local para DeepSeek Harness: i
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-ap-three-way?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ap-three-way)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-ap-three-way/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ap-three-way/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-ap-three-way?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ap-three-way/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ap-three-way?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ap-three-way)
@@ -117,7 +117,7 @@ Desde 0.2.1 los nombres usan guiones bajos (p. ej. `ap_import`): el proveedor va
 
 | Herramienta | Propósito | Riesgo |
 |---|---|---|
-| `ap_import` | Importar filas de factura, OC y GRN (texto CSV como argumentos); reimportar la misma factura se omite vía `skipped` | R1 escritura local |
+| `ap_import` | Importar filas de factura, OC y GRN (texto CSV como argumentos); las filas existentes se omiten vía `skipped` por defecto; use `on_conflict: "replace"` para sobrescribir | R1 escritura local |
 | `ap_import_invoice_xml` | Importar líneas de factura desde un XML genérico local, con referencia de OC opcional | R1 escritura local |
 | `ap_match` | Conciliación triple: tolerancia de precio unitario predeterminada del 1%, cantidad por encima de lo recibido es excepción; guarda conciliaciones y excepciones | R1 escritura local |
 | `ap_export` | Exportar la hoja xlsx de dos pestañas Matches / Exceptions | R1 escritura local |
@@ -197,7 +197,7 @@ El estado de conciliación (facturas, OC, GRN, resultados) solo se escribe en el
 <details>
 <summary>¿Qué hago si no se instala?</summary>
 
-Confirma DSH `>=0.2.1-rc.3 <0.4.0` y Node `>=24.9 <25`, y reintenta con un `DSH_HOME` nuevo; los pasos completos están en [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+Confirma DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` y Node `>=24.9.0 <25`, y reintenta con un `DSH_HOME` nuevo; los pasos completos están en [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 </details>
 
@@ -226,7 +226,7 @@ No. Las herramientas, la muestra y la exportación se ejecutan en tu máquina; e
 
 - **Sin red, sin llamadas a un modelo.** Salvo que una herramienta lo indique, no hay llamadas a modelo ni de red; la entrada y la salida permanecen locales.
 - **Los archivos originales nunca se modifican.** Las escrituras solo caen en `$DSH_HOME/storages/dsh-ap-three-way` (estado de conciliación y `exports/*.xlsx`).
-- **Guardia contra path traversal en la exportación.** Los nombres de archivo exportados pasan una guardia safe-path; los id de factura son hashes de contenido; las cabeceras de OC/GRN se validan; reimportar la misma factura se omite de forma idempotente.
+- **Guardia contra path traversal en la exportación.** Los nombres de archivo exportados pasan una guardia safe-path; los id de factura son hashes de contenido; las cabeceras de OC/GRN se validan; reimportar filas existentes de factura/OC/GRN se omite por defecto; usa `on_conflict: "replace"` solo si quieres sobrescribir.
 - **Errores uniformes, fallos en voz alta.** Los errores siguen el formato `<qué pasó>（E_XXX）｜下一步：<acción>`; el error completo y la pila solo se escriben en el log y nunca imprimen rutas internas. Los tres casos más comunes — importe ilegible (`E_AP_CSV_INVALID`), columna CSV ausente (`E_AP_CSV_INVALID`), tolerancia fuera de rango (`E_AP_POLICY`) — aparecen con síntoma/causa/acción en [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## Permisos y datos
@@ -249,7 +249,7 @@ No. Las herramientas, la muestra y la exportación se ejecutan en tu máquina; e
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` en `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` en `package.json`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Plataformas | Dondequiera que DSH se ejecute; solo archivos locales |
 | Datos | Sin red, sin llamadas a un modelo, sin subidas |
@@ -276,7 +276,7 @@ Cada checker es un paquete independiente con su propio paquete de reglas y versi
 ## Desarrollo
 
 ```sh
-pnpm install --frozen-lockfile                            # node >=24.9 <25
+pnpm install --frozen-lockfile                            # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test    # build tsc + lint + 27 casos node --test
 pnpm gate:sku05                                           # puerta de aceptación (ACCEPTANCE.csv)
 node scripts/acceptance.mjs                               # repetir la aceptación pública/sintética

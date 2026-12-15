@@ -24,10 +24,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-ap-three-way?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ap-three-way)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-ap-three-way/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ap-three-way/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-ap-three-way?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ap-three-way/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ap-three-way?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ap-three-way)
@@ -115,7 +115,7 @@ dsh plugin --profile <profile> add dsh-ap-three-way
 
 | 工具 | 用途 | 风险 |
 |---|---|---|
-| `ap_import` | 导入发票、PO 和 GRN 行（CSV 文本作为参数传入）；重复导入同一发票按 `skipped` 跳过 | R1 本地写 |
+| `ap_import` | 导入发票、PO 和 GRN 行（CSV 文本作为参数传入）；默认跳过已存在的发票/PO/GRN 行并计入 `skipped`；显式 `on_conflict: "replace"` 才覆盖 | R1 本地写 |
 | `ap_import_invoice_xml` | 从本地通用发票 XML 导入发票行，可带 PO 引用 | R1 本地写 |
 | `ap_match` | 三单匹配：默认 1% 单价容差，数量超收货即例外；写入匹配与例外 | R1 本地写 |
 | `ap_export` | 导出 Matches / Exceptions 两表 xlsx 底稿 | R1 本地写 |
@@ -188,7 +188,7 @@ node samples/quickstart/run.mjs --json # 规范化结果，即金标 expected/re
 <details>
 <summary>装不上怎么办？</summary>
 
-确认 DSH `>=0.2.1-rc.3 <0.4.0`、Node `>=24.9 <25`，并用全新的 `DSH_HOME` 重试；完整步骤见 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)。
+确认 DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0`、Node `>=24.9.0 <25`，并用全新的 `DSH_HOME` 重试；完整步骤见 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)。
 
 </details>
 
@@ -217,7 +217,7 @@ node samples/quickstart/run.mjs --json # 规范化结果，即金标 expected/re
 
 - **不联网、不调用模型。** 除非工具明确说明，否则没有模型或网络调用；输入和输出都留在本地。
 - **原文件不被修改。** 写操作只落在 `$DSH_HOME/storages/dsh-ap-three-way`（匹配状态与 `exports/*.xlsx`）。
-- **导出路径穿越防护。** 导出文件名经 safe-path 守卫；发票 id 取内容哈希；PO / GRN 做表头校验；重复导入同一发票幂等跳过。
+- **导出路径穿越防护。** 导出文件名经 safe-path 守卫；发票 id 取内容哈希；PO / GRN 做表头校验；重复导入默认幂等跳过已存在的发票/PO/GRN；确需覆盖旧 PO/GRN 时显式传 `on_conflict: "replace"`。
 - **错误格式统一、失败响亮。** 报错统一为 `<一句人话>（E_XXX）｜下一步：<动作>`；完整报错与堆栈只写日志，不打印内部路径。三类常见错误（金额读不懂 `E_AP_CSV_INVALID`、CSV 缺列 `E_AP_CSV_INVALID`、容差越界 `E_AP_POLICY`）的症状 / 原因 / 动作见 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)。
 
 ## 权限与数据
@@ -240,7 +240,7 @@ node samples/quickstart/run.mjs --json # 规范化结果，即金标 expected/re
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`） |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0`（`package.json` 的 `engines.dsh`） |
 | Node | `>=24.9.0 <25`（`.nvmrc`：24） |
 | 平台 | 任何 DSH 可运行处；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
@@ -267,7 +267,7 @@ node samples/quickstart/run.mjs --json # 规范化结果，即金标 expected/re
 ## 开发
 
 ```sh
-pnpm install --frozen-lockfile                            # node >=24.9 <25
+pnpm install --frozen-lockfile                            # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test    # tsc 构建 + lint + 27 个 node --test 用例
 pnpm gate:sku05                                           # 验收门禁（ACCEPTANCE.csv）
 node scripts/acceptance.mjs                               # 重跑公开/合成验收
