@@ -243,6 +243,7 @@ No. Las herramientas, la muestra y la exportación se ejecutan en tu máquina; e
 - **Alpha / parcial / no contabilizado / no GA.** Sin promesa de producción; no constituye conclusión de auditoría ni de pago.
 - **Solo concilia, no contabiliza.** No contabiliza automáticamente, no cambia el maestro de proveedores ni sustituye aprobaciones; solo concilia en local y no modifica ningún documento.
 - **Restricciones de formato de entrada.** Importes con dos decimales como máximo; cada archivo ≤5 MB recomendado; las cabeceras CSV deben coincidir literalmente (una columna ausente eleva `E_AP_CSV_INVALID`).
+- **`on_conflict: "replace"` sobrescribe en el mismo sitio.** Las filas de factura/PO/GRN reemplazadas no se versionan ni se conservan; exporta o guarda el estado anterior si necesitas trazabilidad.
 - **Los límites exactos por herramienta** son la tabla de herramientas de arriba más `ACCEPTANCE.csv`.
 
 ## Compatibilidad

@@ -243,6 +243,7 @@ Não. As ferramentas, a amostra e a exportação rodam na sua máquina; o códig
 - **Alpha / parcial / não contabilizado / não GA.** Sem promessa de produção; não constitui conclusão de auditoria nem de pagamento.
 - **Só concilia, não lança.** Não lança automaticamente, não altera o cadastro de fornecedores nem substitui aprovações; só concilia localmente e não modifica nenhum documento.
 - **Restrições de formato de entrada.** Valores com no máximo duas casas decimais; cada arquivo ≤5 MB recomendado; os cabeçalhos CSV devem coincidir literalmente (uma coluna ausente gera `E_AP_CSV_INVALID`).
+- **`on_conflict: "replace"` sobrescreve no local.** As linhas de fatura/PO/GRN substituídas não são versionadas nem retidas; exporte ou guarde o estado anterior se precisar de trilha de auditoria.
 - **Os limites exatos por ferramenta** são a tabela de ferramentas acima mais o `ACCEPTANCE.csv`.
 
 ## Compatibilidade

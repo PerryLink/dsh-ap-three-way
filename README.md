@@ -234,6 +234,7 @@ node samples/quickstart/run.mjs --json # 规范化结果，即金标 expected/re
 - **alpha / partial / not counted / 非 GA。** 不作生产可用声明，不构成审计或付款结论。
 - **只做匹配，不做入账。** 不自动过账、不修改供应商主数据、不替代审批；本包只做本地匹配，不改任何单据。
 - **输入格式约束。** 金额最多两位小数；建议单个文件 ≤5 MB；CSV 表头必须逐字匹配（缺列报 `E_AP_CSV_INVALID`）。
+- **`on_conflict: "replace"` 为原地覆盖。** 被替换的发票/PO/GRN 行不保留历史版本；如需审计追溯，请先导出或另存旧状态。
 - **每个工具的精确边界**见「核心能力」的工具表与 `ACCEPTANCE.csv`。
 
 ## 兼容性

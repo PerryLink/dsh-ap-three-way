@@ -243,6 +243,7 @@ No. The tools, the sample, and the export all run on your machine; the source co
 - **Alpha / partial / not counted / not GA.** No production-readiness claim; not an audit or payment conclusion.
 - **Matching only, no posting.** It does not post automatically, change vendor master data, or replace approvals; it only matches locally and modifies no document.
 - **Input format constraints.** Amounts carry at most two decimals; keep each file ≤5 MB; CSV headers must match verbatim (a missing column raises `E_AP_CSV_INVALID`).
+- **`on_conflict: "replace"` overwrites in place.** Replaced invoice/PO/GRN rows are not versioned or retained; export or copy the previous state first if you need an audit trail.
 - **Per-tool boundaries** are exactly the tool table above plus `ACCEPTANCE.csv`.
 
 ## Compatibility
