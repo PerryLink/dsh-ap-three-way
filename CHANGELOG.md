@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.11] - 2026-12-15
+
+### Fixed
+
+- Docs: add the standard `current version` line right after the H1 in all five READMEs (`0.2.11`, matching `package.json`); remove 6 duplicate `DeepSeek Harness.` verification-stamp leftovers, keeping the single `dsh-v0.3.0-rc.1` (2026-12-12) line per README.
+- Audit follow-ups, asset/documentation refresh, and release metadata alignment; DSH 0.3.x compatibility.
+
 ## [0.2.10] — 2026-12-13
 
 ### Changed
@@ -39,12 +48,6 @@
 ### Added
 
 - `ap_duplicate_check`: duplicate invoice-line detection (same supplier, PO line, quantity and amount) before matching; supplier names are compared case- and space-insensitively. Verified by `node --test test/*.test.mjs` (11/11).
-
-## [Unreleased]
-
-### Fixed
-
-- Docs: add the standard `current version` line right after the H1 in all five READMEs (`0.2.10`, matching `package.json`); remove 6 duplicate `DeepSeek Harness.` verification-stamp leftovers, keeping the single `dsh-v0.3.0-rc.1` (2026-12-12) line per README.
 
 ## [0.2.9] - 2026-12-13
 

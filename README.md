@@ -13,7 +13,7 @@
 
 # dsh-ap-three-way
 
-当前版本 `0.2.10`。
+当前版本 `0.2.11`。
 
 **把发票、采购单、收货单逐行对上——能过账的放行，例外连同原因写进底稿。**
 
@@ -275,7 +275,7 @@ node scripts/acceptance.mjs                               # 重跑公开/合成�
 node samples/quickstart/run.mjs                           # 合成样例，应输出 quickstart ok
 ```
 
-当前版本 `0.2.10`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 全绿（11 个测试文件、27 个用例；`pnpm test` 已内置构建步骤）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python；SVG 流程图深浅双版、五语共用），可重复执行：`python scripts/gen-readme-assets.py`。hero 已换成真实工具结果卡片截图 `docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png`（DSH dsh-v0.3.0-rc.1 Web UI 对真实工具输出的渲染）；程序化生成的旧 hero 横幅、流程图与演示图仍保留在 `docs/assets/` 供外链。
+当前版本 `0.2.11`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 全绿（11 个测试文件、27 个用例；`pnpm test` 已内置构建步骤）。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python；SVG 流程图深浅双版、五语共用），可重复执行：`python scripts/gen-readme-assets.py`。hero 已换成真实工具结果卡片截图 `docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png`（DSH dsh-v0.3.0-rc.1 Web UI 对真实工具输出的渲染）；程序化生成的旧 hero 横幅、流程图与演示图仍保留在 `docs/assets/` 供外链。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `ap`, `three-way-match`, `finance`, `perrylink`, `invoice`
 
