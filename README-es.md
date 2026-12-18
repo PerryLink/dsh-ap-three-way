@@ -13,13 +13,13 @@
 
 # dsh-ap-three-way
 
-Versión actual `0.2.11`.
+Versión actual `0.2.12`.
 
 **Concilia facturas, órdenes de compra y recepciones línea a línea: las líneas contabilizables pasan y las excepciones quedan en una hoja de trabajo con sus motivos.**
 
 Un plugin de conciliación triple de AP puramente local para DeepSeek Harness: importación CSV/XML, tolerancia de precio predeterminada del 1%, política de tolerancia ajustable en bps y detección de líneas duplicadas — sin red y sin llamadas a un modelo.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -284,7 +284,7 @@ node scripts/acceptance.mjs                               # repetir la aceptaci�
 node samples/quickstart/run.mjs                           # muestra sintética, debe imprimir quickstart ok
 ```
 
-Versión actual `0.2.11` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` todo en verde (11 archivos de prueba, 27 casos; `pnpm test` compila primero). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python; par SVG de flujo claro/oscuro compartido por los cinco idiomas) y se pueden repetir: `python scripts/gen-readme-assets.py`. El hero es ahora una captura real de la tarjeta de resultado, `docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png`, tomada de la interfaz web de DSH dsh-v0.3.0-rc.1 al renderizar la salida real de la herramienta; el banner antiguo, el diagrama de flujo y las imágenes de demostración generados siguen en `docs/assets/` para enlaces externos.
+Versión actual `0.2.12` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` todo en verde (11 archivos de prueba, 27 casos; `pnpm test` compila primero). Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python; par SVG de flujo claro/oscuro compartido por los cinco idiomas) y se pueden repetir: `python scripts/gen-readme-assets.py`. El hero es ahora una captura real de la tarjeta de resultado, `docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png`, tomada de la interfaz web de DSH dsh-v0.3.0-rc.1 al renderizar la salida real de la herramienta; el banner antiguo, el diagrama de flujo y las imágenes de demostración generados siguen en `docs/assets/` para enlaces externos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `ap`, `three-way-match`, `finance`, `perrylink`, `invoice`
 
