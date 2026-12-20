@@ -13,7 +13,7 @@
 
 # dsh-ap-three-way
 
-Versão atual `0.2.12`.
+Versão atual `0.2.13`.
 
 **Concilie faturas, pedidos de compra e recebimentos linha a linha — as linhas lançáveis passam e as exceções caem numa planilha de trabalho com seus motivos.**
 
@@ -284,7 +284,7 @@ node scripts/acceptance.mjs                               # repetir a aceitaçã
 node samples/quickstart/run.mjs                           # amostra sintética, deve imprimir quickstart ok
 ```
 
-Versão atual `0.2.12` (confere com `package.json`). Testes: `node --test test/*.test.mjs` tudo verde (11 arquivos de teste, 27 casos; `pnpm test` compila antes). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python; par SVG de fluxo claro/escuro compartilhado pelos cinco idiomas) e podem ser refeitas: `python scripts/gen-readme-assets.py`. O hero agora é uma captura real do cartão de resultado, `docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png`, obtida da interface web do DSH dsh-v0.3.0-rc.1 ao renderizar a saída real da ferramenta; o banner antigo, o diagrama de fluxo e as imagens de demonstração gerados continuam em `docs/assets/` para links externos.
+Versão atual `0.2.13` (confere com `package.json`). Testes: `node --test test/*.test.mjs` tudo verde (11 arquivos de teste, 27 casos; `pnpm test` compila antes). As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python; par SVG de fluxo claro/escuro compartilhado pelos cinco idiomas) e podem ser refeitas: `python scripts/gen-readme-assets.py`. O hero agora é uma captura real do cartão de resultado, `docs/assets/dsh-ap-three-way-tool-card-2026-12-13.png`, obtida da interface web do DSH dsh-v0.3.0-rc.1 ao renderizar a saída real da ferramenta; o banner antigo, o diagrama de fluxo e as imagens de demonstração gerados continuam em `docs/assets/` para links externos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `ap`, `three-way-match`, `finance`, `perrylink`, `invoice`
 
