@@ -29,6 +29,8 @@
 export DSH_HOME="$(mktemp -d)"
 dsh plugin --profile <profile> add dsh-ap-three-way
 dsh --profile <profile> --dump-config | grep dsh-ap-three-way
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-ap-three-way
 ```
 
 ## 自己复现

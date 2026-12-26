@@ -31,8 +31,13 @@ dsh plugin --profile <profile> add dsh-ap-three-way
 2. 验证插件已挂载并运行自带样例：
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-ap-three-way
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-ap-three-way
 ```
+
+> **Windows CSV 编码提示**：从 Excel 或 WPS 导出发票/PO/GRN CSV 时，请选择 **CSV UTF-8（逗号分隔）** 以防中文供应商或品名乱码。
 
 3. 在对话中发送样例指令：
 

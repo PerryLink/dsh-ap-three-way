@@ -28,10 +28,20 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0
 dsh plugin --profile <profile> add dsh-ap-three-way
 ```
 
+### Try this first after install
+
+> 帮我用自带样例做一次发票、采购单、收货单三单匹配，把能过的和例外分别列出来。
+
+*(Bundled sample: `samples/quickstart/input`)*
+
+
 2. Verify registration:
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-ap-three-way
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-ap-three-way
 ```
 
 3. Run the bundled sample in chat:
