@@ -12,8 +12,17 @@ export async function apply(ctx: Context): Promise<void> {
   const baseDir =
     process.env.DSH_AP_HOME ??
     path.join(process.env.DSH_HOME ?? process.cwd(), 'storages', 'dsh-ap-three-way')
+  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
   const { invoices, po, grn, matches } = await openAp(ctx)
-  for (const t of createTools({ invoices, po, grn, matches, baseDir })) {
-    ctx.effect(() => ctx.tools.register(t))
+  if (fiber?.signal?.aborted || fiber?.uid === null) return
+  const registerTools = () => {
+    const disposers = createTools({ invoices, po, grn, matches, baseDir }).map((t) => ctx.tools.register(t))
+    return () => {
+      for (let i = disposers.length - 1; i >= 0; i -= 1) {
+        if (typeof disposers[i] === 'function') disposers[i]()
+      }
+    }
   }
+  if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-ap-three-way: tools')
+  else registerTools()
 }
